@@ -27,14 +27,39 @@ said.
 Trigger phrases: "research this company for me", "brief me on this prospect", "what should I
 know before I reach out", "buat ringkasan syarikat ini".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/account-research-brief` | `.claude/skills/account-research-brief` |
+| OpenAI Codex | `~/.agents/skills/account-research-brief` | `.agents/skills/account-research-brief` |
+| OpenCode | `~/.config/opencode/skills/account-research-brief` | `.opencode/skills/account-research-brief` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/account-research-brief.git ~/.claude/skills/account-research-brief
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/account-research-brief.git ~/.agents/skills/account-research-brief
+```
+
+Older Codex builds read `~/.codex/skills/account-research-brief` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -79,7 +104,7 @@ facility changed reconciliation.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 8/10 cases, mean score 90.6.
+Status: passed 10/10 cases (mean score 95.5) on 2026-12-06.
 
 ## Regional notes
 
